@@ -259,7 +259,7 @@ end
 
 --- Register a parent NAMESPACE with its icon + accent, so the panel renders `<name>/…` entries with
 --- them (and the highlight groups are defined on the spot). A consumer plugin calls this ONCE from its
---- own setup (pcall-guarded, so it never hard-depends on lvim-keyring) — lvim-keyring keeps no list of
+--- own setup (pcall-guarded when lvim-keyring is only optional for it) — lvim-keyring keeps no list of
 --- consumers and hardcodes no names/icons/colours beyond `common`/`default`.
 ---@param name string
 ---@param opts { icon?: string, accent?: string, color?: string }?

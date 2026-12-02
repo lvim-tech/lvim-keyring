@@ -130,6 +130,18 @@ end
 function M.check()
     local h = vim.health
     h.start("lvim-keyring")
+    local missing = false
+    for _, dep in ipairs({ { "lvim-utils.utils", "lvim-utils" }, { "lvim-ui", "lvim-ui" } }) do
+        if pcall(require, dep[1]) then
+            h.ok(dep[2] .. " found")
+        else
+            missing = true
+            h.error(dep[2] .. " not found — it is required (install lvim-tech/" .. dep[2] .. ")")
+        end
+    end
+    if missing then
+        return
+    end
     check_config(h)
     check_daemon(h)
     check_socket_dir(h)

@@ -6,7 +6,7 @@
 --
 --   require("lvim-keyring").register_namespace("db", { icon = "", accent = "blue" })
 --
--- (pcall-guarded on the consumer side, so nobody hard-depends on lvim-keyring). After that the panel
+-- (pcall-guarded by a consumer for which lvim-keyring is optional). After that the panel
 -- renders `db/…` entries with that icon + accent, and the highlight groups are defined on the spot
 -- (and re-derived on every ColorScheme via highlights.build, which reads this registry). An
 -- unregistered namespace falls back to the default accent + the default entry icon — nothing breaks.

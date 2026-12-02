@@ -45,8 +45,15 @@ build the daemon.
 Install and manage it from the LVIM package manager — the Plugins tab: >vim
   :LvimInstaller plugins
 <
-lvim-installer installs through Neovim's built-in `vim.pack`. Native form: >lua
-  vim.pack.add({ "https://github.com/lvim-tech/lvim-keyring" })
+lvim-installer installs through Neovim's built-in `vim.pack`.
+lvim-pack installs and loads the required plugins by itself (from pack.lua);
+other plugin managers do not, so list them yourself.
+Native form: >lua
+  vim.pack.add({
+      "https://github.com/lvim-tech/lvim-utils",
+      "https://github.com/lvim-tech/lvim-ui",
+      "https://github.com/lvim-tech/lvim-keyring",
+  })
   require("lvim-keyring").setup()
 <
 Build the backend once (and after each update): >sh

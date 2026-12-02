@@ -51,8 +51,15 @@ needed.
 
 ### Native (vim.pack)
 
+[lvim-pack](https://github.com/lvim-tech/lvim-pack) installs and loads the required plugins by itself (from
+`pack.lua`); other plugin managers do not, so list them as below.
+
 ```lua
-vim.pack.add({ "https://github.com/lvim-tech/lvim-keyring" })
+vim.pack.add({
+    { src = "https://github.com/lvim-tech/lvim-utils" },
+    { src = "https://github.com/lvim-tech/lvim-ui" },
+    { src = "https://github.com/lvim-tech/lvim-keyring" },
+})
 require("lvim-keyring").setup()
 ```
 
@@ -183,7 +190,7 @@ namespace: only `common` (catch-all) and `default` (fallback). A plugin register
 with an icon + accent, and everyone then uses the registered parent:
 
 ```lua
--- in the consuming plugin's setup (pcall-guarded so it never hard-depends on lvim-keyring):
+-- in the consuming plugin's setup (pcall-guarded when lvim-keyring is only optional for it):
 pcall(function()
     require("lvim-keyring").register_namespace("forge", { icon = "", accent = "magenta" })
 end)
