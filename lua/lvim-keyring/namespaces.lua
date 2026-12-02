@@ -33,10 +33,7 @@ function M.register(name, opts)
     reg[name] = { accent = opts.accent or opts.color, icon = opts.icon }
     -- Define this namespace's highlight groups NOW (so a registration after setup takes effect
     -- immediately); highlights.build re-creates them on every ColorScheme from this same registry.
-    local ok, hl = pcall(require, "lvim-utils.highlight")
-    if ok then
-        hl.register(require("lvim-keyring.highlights").namespace_groups(name), true)
-    end
+    require("lvim-utils.highlight").register(require("lvim-keyring.highlights").namespace_groups(name), true)
 end
 
 ---@param name string
